@@ -1,0 +1,77 @@
+{
+  "baseline": {
+    "commit": "69abb8a7ca47674d1ca952a556d514eab21dcde3",
+    "count": 122514,
+    "source_sha256": "ffca05e235eed1c2622a7a674c8ae02079583c2147bc5b07cc988961a98780bb"
+  },
+  "code_commit": "e8d750d8de8e57724f750b4592d841a2c136543a",
+  "converter": {
+    "architecture": "amd64",
+    "binary_sha256": "e1140de751b2848973350edcf0ba32d37a1a8ea5833019d8eb6af67151ed4f7a",
+    "github_asset_id": 734505051,
+    "sha256": "0c07340a01408d033dda4088ea2a4c1e4d82aeed7b2f84f7c046e93b6ff3290c",
+    "source_commit": "0455d0d28c4526937380505153e65a843d8612e8",
+    "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-linux-amd64-v1-v1.19.34.gz",
+    "version": "v1.19.34"
+  },
+  "delta": {
+    "added": 0,
+    "added_sample": [],
+    "delta_sha256": "e1d501bae88138ed9192e7b461653b30d07b3e350d425a61b3ac4ff482bb6e80",
+    "net": 0,
+    "removed": 0,
+    "removed_sample": []
+  },
+  "files": {
+    "LICENSE": {
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "NOTICE": {
+      "bytes": 1036,
+      "sha256": "50bc95b3da41603fae358e4ce806f59ca40281e6f2c472a48c855e843ed313f2"
+    },
+    "README.md": {
+      "bytes": 621,
+      "sha256": "0c03c098181813e483e594a8d0b8f3b5c1467c25d939814c034dfa5011205ffd"
+    },
+    "hagezi-pro-mini.mrs": {
+      "bytes": 1081404,
+      "sha256": "31eba3190605437979a746010ffbf372c9a3265417da78bf2a3ebc4f13813d63"
+    },
+    "hagezi-pro-mini.txt": {
+      "bytes": 2773898,
+      "sha256": "6a280efed62a6e0cc02d8bc870acee1e7c5b1da04f8f755a7c348dc2a68e4972"
+    },
+    "source.txt": {
+      "bytes": 2529837,
+      "sha256": "ffca05e235eed1c2622a7a674c8ae02079583c2147bc5b07cc988961a98780bb"
+    }
+  },
+  "generated_at": "2026-12-08T15:16:04.851919+00:00",
+  "guard": {
+    "churn_ratio": 0.0,
+    "count_change_ratio": 0.0,
+    "large_change": false,
+    "manual_approval": null
+  },
+  "previous_dist_commit": null,
+  "repository": "KANGKKKKKKK/adblock-mrs",
+  "roundtrip": {
+    "complete_set_equal": true,
+    "count": 122514,
+    "sha256": "6a280efed62a6e0cc02d8bc870acee1e7c5b1da04f8f755a7c348dc2a68e4972"
+  },
+  "rule_count": 122514,
+  "schema_version": 1,
+  "semantic_sha256": "6a280efed62a6e0cc02d8bc870acee1e7c5b1da04f8f755a7c348dc2a68e4972",
+  "upstream": {
+    "commit": "69abb8a7ca47674d1ca952a556d514eab21dcde3",
+    "path": "wildcard/pro.mini-onlydomains.txt",
+    "repository": "hagezi/dns-blocklists",
+    "source_sha256": "ffca05e235eed1c2622a7a674c8ae02079583c2147bc5b07cc988961a98780bb",
+    "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/69abb8a7ca47674d1ca952a556d514eab21dcde3/wildcard/pro.mini-onlydomains.txt",
+    "version": "2026.1208.0752.56"
+  },
+  "workflow_run": "https://github.com/KANGKKKKKKK/adblock-mrs/actions/runs/48091370528"
+}
