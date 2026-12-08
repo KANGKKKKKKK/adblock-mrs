@@ -1,0 +1,13 @@
+{
+  "repository": "KANGKKKKKKK/adblock-mrs",
+  "absolute_min": 50000,
+  "absolute_max": 300000,
+  "max_count_change_ratio": 0.1,
+  "max_churn_ratio": 0.2,
+  "upstream_license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+  "bootstrap": {
+    "commit": "69abb8a7ca47674d1ca952a556d514eab21dcde3",
+    "source_sha256": "ffca05e235eed1c2622a7a674c8ae02079583c2147bc5b07cc988961a98780bb",
+    "count": 122514
+  }
+}

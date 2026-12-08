@@ -1,0 +1,16 @@
+HaGeZi PRO mini rules: copyright HaGeZi and upstream contributors.
+Upstream: https://github.com/hagezi/dns-blocklists
+Only wildcard/pro.mini-onlydomains.txt is synchronized, not the entire repository.
+The original upstream headers are preserved in dist/source.txt.
+Upstream license: GNU General Public License version 3; exact LICENSE is included.
+
+This repository is an unofficial format conversion and distribution pipeline.
+It does not claim authorship of HaGeZi's rules or affiliation with HaGeZi.
+Transformation: each source domain becomes +.domain (root and all subdomains),
+then is encoded as mihomo domain/MRS. No blocking categories are added.
+The original and normalized source are distributed beside every MRS artifact.
+
+Pipeline code in this repository: GPL-3.0-only.
+Converter: MetaCubeX/mihomo, GPL-3.0, official version/hash pinned in converter.lock.json.
+The converter executable is used by CI only; it is not redistributed in dist.
+There is no warranty of availability, accuracy, compatibility, or absence of breakage.

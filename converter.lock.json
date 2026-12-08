@@ -1,0 +1,19 @@
+{
+  "version": "v1.19.34",
+  "repository": "MetaCubeX/mihomo",
+  "source_commit": "0455d0d28c4526937380505153e65a843d8612e8",
+  "release_api": "https://api.github.com/repos/MetaCubeX/mihomo/releases/tags/v1.19.34",
+  "trust": "SHA-256 pinned from official GitHub Release asset digest over authenticated TLS; not a reproducible-build or signing attestation",
+  "assets": {
+    "amd64": {
+      "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-linux-amd64-v1-v1.19.34.gz",
+      "sha256": "0c07340a01408d033dda4088ea2a4c1e4d82aeed7b2f84f7c046e93b6ff3290c",
+      "github_asset_id": 734505051
+    },
+    "arm64": {
+      "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-linux-arm64-v1.19.34.gz",
+      "sha256": "daaf78a6240a282cdfd75bcbf98fe321f6bd52765cc29e79f344191198f0b50f",
+      "github_asset_id": 734504996
+    }
+  }
+}

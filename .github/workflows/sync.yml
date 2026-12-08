@@ -1,0 +1,87 @@
+name: Sync HaGeZi PRO mini
+
+on:
+  schedule:
+    - cron: '23 8 * * *'
+  workflow_dispatch:
+    inputs:
+      upstream_commit:
+        description: 'Optional fixed 40-hex upstream commit (required for reviewed large changes)'
+        type: string
+        default: ''
+      reviewed_source_sha256:
+        description: 'Large change only: exact reviewed source SHA-256'
+        type: string
+        default: ''
+      reviewed_delta_sha256:
+        description: 'Large change only: exact reviewed full added/removed delta SHA-256'
+        type: string
+        default: ''
+      reviewed_count:
+        description: 'Large change only: exact reviewed rule count'
+        type: string
+        default: ''
+      review_reason:
+        description: 'Large change only: public review justification, 20-500 characters, no secrets'
+        type: string
+        default: ''
+
+permissions: {}
+concurrency:
+  group: hagezi-pro-mini-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.build.outputs.changed }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Unit tests (no network or dependencies)
+        run: python3 -m unittest discover -s tests -v
+      - name: Download immutable snapshot, validate and roundtrip
+        id: build
+        env:
+          INPUT_UPSTREAM_COMMIT: ${{ inputs.upstream_commit }}
+          INPUT_REVIEWED_SOURCE_SHA256: ${{ inputs.reviewed_source_sha256 }}
+          INPUT_REVIEWED_DELTA_SHA256: ${{ inputs.reviewed_delta_sha256 }}
+          INPUT_REVIEWED_COUNT: ${{ inputs.reviewed_count }}
+          INPUT_REVIEW_REASON: ${{ inputs.review_reason }}
+        run: python3 scripts/sync.py --output dist-output
+      - name: Transfer verified data only
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: verified-dist
+          path: dist-output/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+          include-hidden-files: false
+
+  publish:
+    needs: build
+    if: needs.build.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: verified-dist
+          path: verified-dist
+      - name: Recheck allowlist and hashes; non-force publish
+        env:
+          PUBLISH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish.py verified-dist
